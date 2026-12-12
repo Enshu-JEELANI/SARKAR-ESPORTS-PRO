@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sarkar-esports-pro.onrender.com/sitemap.xml
