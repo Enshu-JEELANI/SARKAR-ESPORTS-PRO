@@ -29,9 +29,20 @@ const initial = {
   teams: [],
   results: []
 };
+
 function loadDB() {
-  try { return JSON.parse(fs.readFileSync(DB_FILE, "utf8")); }
-  catch { fs.writeFileSync(DB_FILE, JSON.stringify(initial, null, 2)); return structuredClone(initial); }
+  try {
+    const saved = JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
+    return {
+      rules: saved.rules || structuredClone(initial.rules),
+      tournaments: Array.isArray(saved.tournaments) ? saved.tournaments : [],
+      teams: Array.isArray(saved.teams) ? saved.teams : [],
+      results: Array.isArray(saved.results) ? saved.results : []
+    };
+  } catch {
+    fs.writeFileSync(DB_FILE, JSON.stringify(initial, null, 2));
+    return structuredClone(initial);
+  }
 }
 let db = loadDB();
 function saveDB() { fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2)); }
@@ -62,9 +73,11 @@ function auth(req, res, next) {
   if (!session || session.role !== "admin") return res.status(401).json({ error: "Admin login required." });
   next();
 }
+
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "2mb" }));
 app.use(express.static(path.join(__dirname, "public")));
+
 const upload = multer({
   storage: multer.diskStorage({
     destination: (_, __, cb) => cb(null, UPLOAD_DIR),
@@ -81,6 +94,7 @@ app.get("/api/public", (_, res) => res.json({
   teams: db.teams,
   results: db.results
 }));
+
 app.post("/api/login", (req, res) => {
   const { username, password } = req.body || {};
   if (!PASS && process.env.NODE_ENV !== "production") {
@@ -97,12 +111,14 @@ app.post("/api/logout", (_, res) => {
   res.json({ ok: true });
 });
 app.get("/api/admin", auth, (_, res) => res.json(db));
+
 app.post("/api/tournaments", auth, (req, res) => {
   const { name, game, date } = req.body || {};
   if (!name || !["FREE_FIRE","BGMI"].includes(game)) return res.status(400).json({error:"Tournament name and valid game required."});
   const item = { id:id(), name:String(name).slice(0,80), game, date:String(date || ""), status:"active", createdAt:new Date().toISOString() };
   db.tournaments.push(item); saveDB(); res.json(item);
 });
+
 app.post("/api/teams", auth, (req, res) => {
   const { tournamentId, name, captain, uid, players } = req.body || {};
   const t = db.tournaments.find(x => x.id === tournamentId);
@@ -111,6 +127,37 @@ app.post("/api/teams", auth, (req, res) => {
   if (db.teams.some(x => x.tournamentId === tournamentId && x.name.toLowerCase() === team.name.toLowerCase())) return res.status(409).json({error:"This team name is already registered in this tournament."});
   db.teams.push(team); saveDB(); res.json(team);
 });
+
+/* Admin: edit a registered team. */
+app.put("/api/teams/:id", auth, (req, res) => {
+  const team = db.teams.find(x => x.id === req.params.id);
+  if (!team) return res.status(404).json({ error: "Team not found." });
+  const { name, captain, uid, players } = req.body || {};
+  if (!String(name || "").trim() || !String(captain || "").trim()) {
+    return res.status(400).json({ error: "Team name and captain are required." });
+  }
+  const cleanName = String(name).trim().slice(0, 60);
+  if (db.teams.some(x => x.id !== team.id && x.tournamentId === team.tournamentId && x.name.toLowerCase() === cleanName.toLowerCase())) {
+    return res.status(409).json({ error: "Another team already uses this name in this tournament." });
+  }
+  team.name = cleanName;
+  team.captain = String(captain).trim().slice(0, 60);
+  team.uid = String(uid || "").slice(0, 40);
+  if (Array.isArray(players)) team.players = players.slice(0, 4).map(x => String(x).slice(0, 60));
+  saveDB();
+  res.json(team);
+});
+
+/* Admin: delete team and all its associated match results. */
+app.delete("/api/teams/:id", auth, (req, res) => {
+  const before = db.teams.length;
+  db.teams = db.teams.filter(x => x.id !== req.params.id);
+  if (db.teams.length === before) return res.status(404).json({ error: "Team not found." });
+  db.results = db.results.filter(x => x.teamId !== req.params.id);
+  saveDB();
+  res.json({ ok: true });
+});
+
 app.put("/api/rules/:game", auth, (req, res) => {
   const game = req.params.game;
   if (!db.rules[game]) return res.status(404).json({error:"Unknown game"});
@@ -124,6 +171,7 @@ app.put("/api/rules/:game", auth, (req, res) => {
   }
   db.rules[game] = { ...db.rules[game], kills, placements:clean }; saveDB(); res.json(db.rules[game]);
 });
+
 app.post("/api/results", auth, (req, res) => {
   const { tournamentId, teamId, placement, kills, note } = req.body || {};
   const t = db.tournaments.find(x => x.id === tournamentId);
@@ -135,11 +183,35 @@ app.post("/api/results", auth, (req, res) => {
   const result = { id:id(), tournamentId, teamId, game:t.game, placement:rank, kills:k, points, note:String(note || "").slice(0,200), createdAt:new Date().toISOString() };
   db.results.push(result); saveDB(); res.json(result);
 });
+
+/* Admin: edit placement/kills and recalculate points from current scoring rules. */
+app.put("/api/results/:id", auth, (req, res) => {
+  const result = db.results.find(x => x.id === req.params.id);
+  if (!result) return res.status(404).json({ error: "Result not found." });
+  const rank = Number(req.body.placement);
+  const kills = Number(req.body.kills);
+  if (!Number.isInteger(rank) || rank < 1 || !Number.isInteger(kills) || kills < 0) {
+    return res.status(400).json({ error: "Enter a valid placement and kills." });
+  }
+  const tournament = db.tournaments.find(x => x.id === result.tournamentId);
+  if (!tournament) return res.status(404).json({ error: "Tournament not found." });
+  const rule = db.rules[tournament.game];
+  result.placement = rank;
+  result.kills = kills;
+  result.points = Number(rule.placements[rank] || 0) + kills * Number(rule.kills);
+  result.note = String(req.body.note || result.note || "").slice(0, 200);
+  result.updatedAt = new Date().toISOString();
+  saveDB();
+  res.json(result);
+});
+
 app.delete("/api/results/:id", auth, (req,res) => {
-  const before = db.results.length; db.results = db.results.filter(x => x.id !== req.params.id);
+  const before = db.results.length;
+  db.results = db.results.filter(x => x.id !== req.params.id);
   if (before === db.results.length) return res.status(404).json({error:"Result not found"});
   saveDB(); res.json({ok:true});
 });
+
 app.post("/api/upload", auth, upload.single("screenshot"), (req,res) => {
   if (!req.file) return res.status(400).json({error:"Upload a PNG, JPG or WEBP image (max 8 MB)."});
   res.json({ url:"/uploads/" + path.basename(req.file.path), message:"Screenshot uploaded. OCR assist runs in the browser; verify every value before saving." });
