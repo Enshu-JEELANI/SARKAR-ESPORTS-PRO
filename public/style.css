@@ -1,4 +1,4 @@
-root{--bg:#0a0d14;--panel:#131a27;--line:#263247;--muted:#9aa8bd;--text:#f4f7fb;--lime:#b7f34a;--cyan:#55d8f0}
+:root{--bg:#0a0d14;--panel:#131a27;--line:#263247;--muted:#9aa8bd;--text:#f4f7fb;--lime:#b7f34a;--cyan:#55d8f0}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at 80% 0%,#18263a 0,transparent 32%),var(--bg);color:var(--text);font:15px Inter,system-ui,Arial}
 header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px);background:#0b1019ef;position:sticky;top:0;z-index:4}
@@ -8,4 +8,28 @@ header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:
 main{max-width:1100px;margin:auto;padding:30px 22px}
 .hero{border:1px solid #31445d;border-radius:20px;padding:42px;min-height:260px;background:linear-gradient(110deg,#152237,#0e1725 65%,#243a2b);display:flex;align-items:center;justify-content:space-between;overflow:hidden}
 .eyebrow{color:var(--lime);font-size:11px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(38px,7vw,68px);line-height:.98;margin:12px 0}.hero h1 em{font-style:normal;color:var(--lime)}.hero p:not(.eyebrow){color:#bac6d6;max-width:480px}.heroMark{font-size:110px;font-weight:1000;color:#ffffff10;position:relative}.heroMark span{font-size:22px;color:var(--lime);position:absolute;bottom:12px;right:0}
-.toolbar,.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:34px 0
+.toolbar,.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:34px 0 16px}.toolbar h2,.panel h2{margin:0 0 6px}.muted{color:var(--muted);margin:4px 0}
+.toolbar select,select,input,textarea{background:#0c1320;color:var(--text);border:1px solid #34445b;border-radius:8px;padding:10px;max-width:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card,.panel{background:linear-gradient(145deg,#151e2d,#101722);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:8px 0}.tag,.pill{font-size:10px;letter-spacing:1px;color:var(--lime);border:1px solid #4b6632;border-radius:30px;padding:5px 9px}
+.panel{margin-top:22px}.tableWrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}td:last-child{color:var(--lime);font-weight:800}
+.primary{background:var(--lime);color:#10150b;border:0;border-radius:8px;padding:11px 16px;font-weight:800;cursor:pointer}.danger{background:#4a2029;color:#ffdce1;border:1px solid #8d3544;border-radius:8px;padding:8px;cursor:pointer}
+.adminGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:15px}.adminBox{border:1px solid var(--line);border-radius:12px;padding:15px}.adminBox h3{margin-top:0}.adminBox label,.modal label{display:block;color:var(--muted);font-size:12px;margin:10px 0}.adminBox input,.adminBox select,.adminBox textarea,.modal input{width:100%;margin-top:5px}.adminBox button{margin-top:10px}.msg{color:var(--lime);min-height:18px;font-size:13px}
+.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:20px;z-index:10}.hidden{display:none}.modalBox{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:16px;position:relative}.x{position:absolute;right:15px;top:10px;background:none;border:0;color:white;font-size:25px}
+footer{border-top:1px solid var(--line);padding:22px 5vw;color:var(--muted);display:flex;justify-content:space-between;font-size:12px}
+
+/* Point table and theme selector */
+.pointPanel{overflow:hidden}.pointActions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.pointActions select{min-width:145px}.pointExport{padding:24px;border:1px solid #40516a;border-radius:14px;overflow:hidden;background:#0b1220;color:#fff}
+.pointBanner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 4px 20px;border-bottom:2px solid var(--pt-accent);margin-bottom:12px}
+.pointEyebrow{font-size:11px;letter-spacing:3px;font-weight:900;color:var(--pt-accent)}.pointBanner h2{font-size:clamp(20px,4vw,32px);margin:8px 0;color:var(--pt-title)}.pointBanner p{color:var(--pt-muted);margin:0}
+.pointLogo{font-size:50px;font-weight:1000;color:var(--pt-accent);text-shadow:0 0 20px color-mix(in srgb,var(--pt-accent),transparent 60%)}.pointLogo span{font-size:13px;display:block;text-align:right;letter-spacing:2px}
+.pointTable{min-width:620px}.pointTable th{color:var(--pt-muted);border-bottom:1px solid var(--pt-line)}.pointTable td{color:var(--pt-text);border-bottom:1px solid var(--pt-line)}.pointTable td:last-child{color:var(--pt-accent);font-size:18px}.teamCell{font-weight:900;letter-spacing:.2px}.rankBadge{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 7px;border-radius:8px;background:var(--pt-accent);color:#071018;font-weight:1000}.totalPoints{font-weight:1000}
+.pointFooter{text-align:center;color:var(--pt-muted);font-size:9px;letter-spacing:2px;padding-top:18px}
+.theme-neon{--pt-accent:#b7f34a;--pt-title:#f5ffd9;--pt-text:#f5f8ff;--pt-muted:#aab9cc;--pt-line:#344b3c;background:linear-gradient(135deg,#0b151b,#111d2a 55%,#172619)}
+.theme-royal{--pt-accent:#f4c95d;--pt-title:#fff1bd;--pt-text:#fffaf0;--pt-muted:#d2bd8d;--pt-line:#69552c;background:linear-gradient(135deg,#1b1424,#2a1d36 60%,#171321)}
+.theme-ice{--pt-accent:#66dfff;--pt-title:#e2f9ff;--pt-text:#f0fbff;--pt-muted:#a9c9d8;--pt-line:#31566a;background:linear-gradient(135deg,#091b2a,#102c42 60%,#0d1a2b)}
+.theme-classic{--pt-accent:#ffffff;--pt-title:#ffffff;--pt-text:#f2f2f2;--pt-muted:#b9b9b9;--pt-line:#444;background:linear-gradient(135deg,#111,#242424 60%,#151515)}
+@media(max-width:700px){.pointHead{align-items:stretch;flex-direction:column}.pointActions{width:100%;align-items:stretch;flex-direction:column}.pointActions select,.pointActions button{width:100%}.pointExport{padding:14px}.pointLogo{font-size:36px}}
+@media(max-width:600px){.hero{padding:28px 22px}.heroMark{font-size:65px}.toolbar,.sectionHead{align-items:flex-start;flex-direction:column}footer{gap:8px;flex-direction:column}}
+
