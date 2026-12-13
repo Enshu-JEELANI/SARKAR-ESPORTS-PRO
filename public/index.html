@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en-IN">
 <head>
@@ -9,26 +8,27 @@
   <meta name="google-site-verification" content="ZvxOc7-ASF7Fpb6icXRjQWXQ-IsNsVXnuJ8yO4v5nTs">
 
   <!-- SEO -->
-  <title>SARKAR ESPORTS PRO | Free Fire & BGMI Tournaments</title>
-  <meta name="description" content="SARKAR ESPORTS PRO is an esports tournament platform for Free Fire and BGMI. Explore tournaments, team rankings, match results and live points tables.">
-  <meta name="robots" content="index, follow">
+  <title>SARKAR ESPORTS PRO | Free Fire & BGMI Esports Tournaments</title>
+  <meta name="description" content="Welcome to SARKAR ESPORTS PRO, an esports tournament platform for Free Fire and BGMI. Explore tournaments, team rankings, match results, live leaderboards and official point tables.">
+  <meta name="keywords" content="SARKAR ESPORTS PRO, SARKAR ESPORTS, Free Fire tournaments, BGMI tournaments, esports India, esports leaderboard, tournament points table, Free Fire leaderboard, BGMI leaderboard">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="SARKAR ESPORTS PRO">
   <meta name="theme-color" content="#0e1725">
 
-  <!-- Canonical URL -->
   <link rel="canonical" href="https://sarkar-esports-pro.onrender.com/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SARKAR ESPORTS PRO | Free Fire & BGMI Tournaments">
-  <meta property="og:description" content="Explore Free Fire and BGMI tournaments, team rankings, match results and live esports point tables.">
+  <meta property="og:title" content="SARKAR ESPORTS PRO | Free Fire & BGMI">
+  <meta property="og:description" content="Explore Free Fire and BGMI tournaments, match results, team rankings and live esports point tables.">
   <meta property="og:url" content="https://sarkar-esports-pro.onrender.com/">
   <meta property="og:site_name" content="SARKAR ESPORTS PRO">
+  <meta property="og:locale" content="en_IN">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="SARKAR ESPORTS PRO">
-  <meta name="twitter:description" content="Free Fire and BGMI tournaments, team rankings and live points tables.">
+  <meta name="twitter:description" content="Free Fire and BGMI tournaments, team rankings and live esports point tables.">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -58,52 +58,188 @@
 
 <body>
 <header>
-  <div class="brand"><span class="logo">S</span><div><b>SARKAR ESPORTS PRO</b><small>TOURNAMENT CONTROL CENTER</small></div></div>
+  <div class="brand">
+    <span class="logo">S</span>
+    <div>
+      <b>SARKAR ESPORTS PRO</b>
+      <small>TOURNAMENT CONTROL CENTER</small>
+    </div>
+  </div>
   <button id="loginOpen" class="outline">Admin Login</button>
 </header>
 
 <main>
   <section class="hero">
-    <div><p class="eyebrow">FREE FIRE • BGMI</p><h1>Compete. Score.<br><em>Dominate.</em></h1><p>One platform for tournament registrations, match results and live standings.</p></div>
+    <div>
+      <p class="eyebrow">FREE FIRE • BGMI</p>
+      <h1>Compete. Score.<br><em>Dominate.</em></h1>
+      <p>One platform for tournament registrations, match results and live standings.</p>
+    </div>
     <div class="heroMark">S<span>PRO</span></div>
   </section>
 
-  <section class="toolbar">
-    <div><h2>Tournaments</h2><p class="muted">Choose a tournament to view teams and standings.</p></div>
-    <select id="gameFilter"><option value="">All games</option><option value="FREE_FIRE">Free Fire</option><option value="BGMI">BGMI</option></select>
+  <!-- SEO INTRODUCTION -->
+  <section class="panel seoIntro">
+    <h2>Welcome to SARKAR ESPORTS PRO</h2>
+    <p>
+      SARKAR ESPORTS PRO is an esports tournament platform focused on
+      competitive gaming communities in India. Explore Free Fire and BGMI
+      tournaments, check team standings and follow match performance.
+    </p>
+
+    <h2>Free Fire and BGMI Tournament Leaderboards</h2>
+    <p>
+      View tournament results, team rankings, match statistics and points
+      tables in one place. Tournament points are calculated using placement
+      points and kill points according to the configured scoring system.
+    </p>
+
+    <h2>Official Esports Point Tables</h2>
+    <p>
+      Select a tournament to view its point table. Choose from different
+      display themes and download the generated scoreboard as an image.
+    </p>
   </section>
+
+  <section class="toolbar">
+    <div>
+      <h2>Tournaments</h2>
+      <p class="muted">Choose a tournament to view teams and standings.</p>
+    </div>
+    <select id="gameFilter">
+      <option value="">All games</option>
+      <option value="FREE_FIRE">Free Fire</option>
+      <option value="BGMI">BGMI</option>
+    </select>
+  </section>
+
   <div id="tournaments" class="cards"></div>
 
   <section class="panel">
-    <div class="sectionHead"><div><h2>Leaderboard</h2><p class="muted">Points = placement points + (kills × kill points)</p></div><span class="pill">LIVE STANDINGS</span></div>
-    <div class="tableWrap"><table><thead><tr><th>#</th><th>Team</th><th>Game</th><th>Matches</th><th>Kills</th><th>Points</th></tr></thead><tbody id="leaderboard"><tr><td colspan="6">No results yet.</td></tr></tbody></table></div>
+    <div class="sectionHead">
+      <div>
+        <h2>Leaderboard</h2>
+        <p class="muted">Points = placement points + (kills × kill points)</p>
+      </div>
+      <span class="pill">LIVE STANDINGS</span>
+    </div>
+
+    <div class="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Team</th>
+            <th>Game</th>
+            <th>Matches</th>
+            <th>Kills</th>
+            <th>Points</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard">
+          <tr><td colspan="6">No results yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="panel pointPanel">
     <div class="sectionHead pointHead">
-      <div><h2>Official Point Table</h2><p class="muted">Automatically generated from saved match results.</p></div>
+      <div>
+        <h2>Official Point Table</h2>
+        <p class="muted">Automatically generated from saved match results.</p>
+      </div>
+
       <div class="pointActions">
-        <select id="pointTournament" aria-label="Choose tournament"><option value="">Select tournament</option></select>
-        <select id="pointTheme" aria-label="Choose point table theme">
-          <option value="neon">Neon Arena</option><option value="royal">Royal Gold</option><option value="ice">Ice Blue</option><option value="classic">Classic Dark</option>
+        <select id="pointTournament" aria-label="Choose tournament">
+          <option value="">Select tournament</option>
         </select>
+
+        <select id="pointTheme" aria-label="Choose point table theme">
+          <option value="neon">Neon Arena</option>
+          <option value="royal">Royal Gold</option>
+          <option value="ice">Ice Blue</option>
+          <option value="classic">Classic Dark</option>
+        </select>
+
         <button class="primary" id="downloadPointTable">Download HD PNG</button>
       </div>
     </div>
+
     <div id="pointTableExport" class="pointExport theme-neon">
-      <div class="pointBanner"><div><span class="pointEyebrow">SARKAR ESPORTS PRO</span><h2 id="pointTitle">TOURNAMENT POINT TABLE</h2><p id="pointSubtitle">Select a tournament to view standings</p></div><div class="pointLogo">S<span>PRO</span></div></div>
-      <div class="tableWrap"><table class="pointTable"><thead><tr><th>Rank</th><th>Team Name</th><th>Matches</th><th>WWCD / #1</th><th>Kills</th><th>Total Points</th></tr></thead><tbody id="pointRows"><tr><td colspan="6">Select a tournament to view its point table.</td></tr></tbody></table></div>
-      <div class="pointFooter">GENERATED BY SARKAR ESPORTS PRO • PLAY FAIR. PLAY TO WIN.</div>
+      <div class="pointBanner">
+        <div>
+          <span class="pointEyebrow">SARKAR ESPORTS PRO</span>
+          <h2 id="pointTitle">TOURNAMENT POINT TABLE</h2>
+          <p id="pointSubtitle">Select a tournament to view standings</p>
+        </div>
+        <div class="pointLogo">S<span>PRO</span></div>
+      </div>
+
+      <div class="tableWrap">
+        <table class="pointTable">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Team Name</th>
+              <th>Matches</th>
+              <th>WWCD / #1</th>
+              <th>Kills</th>
+              <th>Total Points</th>
+            </tr>
+          </thead>
+          <tbody id="pointRows">
+            <tr><td colspan="6">Select a tournament to view its point table.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pointFooter">
+        GENERATED BY SARKAR ESPORTS PRO • PLAY FAIR. PLAY TO WIN.
+      </div>
     </div>
+
     <p id="pointMsg" class="muted" aria-live="polite"></p>
   </section>
 
-  <section class="panel"><h2>Admin dashboard</h2><p class="muted">Sign in to create tournaments, register teams, edit teams and results, and manage scoring.</p><div id="adminArea"><p class="muted">Admin features are locked.</p></div></section>
+  <section class="panel">
+    <h2>Admin dashboard</h2>
+    <p class="muted">
+      Sign in to create tournaments, register teams, edit teams and results,
+      and manage scoring.
+    </p>
+    <div id="adminArea">
+      <p class="muted">Admin features are locked.</p>
+    </div>
+  </section>
 </main>
 
-<footer>SARKAR ESPORTS PRO <span>Built for competitive communities</span></footer>
+<footer>
+  SARKAR ESPORTS PRO
+  <span>Built for competitive communities</span>
+</footer>
 
-<div class="modal hidden" id="loginModal"><div class="modalBox"><button class="x" data-close>×</button><h2>Admin login</h2><form id="loginForm"><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Sign in</button><p id="loginMsg" class="msg"></p></form></div></div>
+<div class="modal hidden" id="loginModal">
+  <div class="modalBox">
+    <button class="x" data-close>×</button>
+    <h2>Admin login</h2>
+
+    <form id="loginForm">
+      <label>
+        Username
+        <input name="username" autocomplete="username" required>
+      </label>
+
+      <label>
+        Password
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+
+      <button class="primary">Sign in</button>
+      <p id="loginMsg" class="msg"></p>
+    </form>
+  </div>
+</div>
 
 <script src="/app.js"></script>
 </body>
